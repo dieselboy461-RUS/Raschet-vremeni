@@ -12,33 +12,27 @@
   :root{
     --bg1:#f2f2f7; --bg2:#e4e7ef; --card:rgba(255,255,255,.72); --ink:#1c1c1e; --mut:#8e8e93;
     --acc1:#007aff; --acc2:#af52de; --ok1:#34c759; --ok2:#248a3d; --warn:#ff3b30;
-    --line:rgba(60,60,67,.18); --soft:rgba(120,120,128,.12); --shadow:0 6px 20px rgba(0,0,0,.08);
+    --line:rgba(60,60,67,.18); --soft:rgba(120,120,128,.12); --cell:rgba(255,255,255,.70); --shadow:0 6px 20px rgba(0,0,0,.08);
   }
   html.dark{
     --bg1:#000000; --bg2:#101014; --card:rgba(28,28,30,.72); --ink:#ffffff; --mut:#98989f;
     --acc1:#0a84ff; --acc2:#bf5af2; --ok1:#30d158; --ok2:#248a3d; --warn:#ff453a;
-    --line:rgba(84,84,88,.6); --soft:rgba(120,120,128,.24); --shadow:0 8px 26px rgba(0,0,0,.5);
+    --line:rgba(84,84,88,.6); --soft:rgba(120,120,128,.24); --cell:rgba(0,0,0,.32); --shadow:0 8px 26px rgba(0,0,0,.5);
   }
   *{box-sizing:border-box}
   body{margin:0;color:var(--ink);font:500 16px/1.47 -apple-system,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;
-    background:
-      radial-gradient(1100px 700px at 88% -8%,rgba(175,82,222,.13),transparent 60%),
-      radial-gradient(900px 650px at -12% 28%,rgba(0,122,255,.12),transparent 55%),
-      radial-gradient(1000px 700px at 55% 118%,rgba(52,199,89,.10),transparent 60%),
-      linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;min-height:100vh;
+    background:#ffffff;min-height:100vh;
     transition:background .3s,color .3s}
   body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);
-    pointer-events:none}
-  body::before{width:440px;height:440px;left:-130px;top:-150px;opacity:.5;
+    pointer-events:none;opacity:0}
+  body::before{width:440px;height:440px;left:-130px;top:-150px;
     background:
       radial-gradient(circle at 30% 30%,rgba(0,122,255,.55),transparent 70%),
       radial-gradient(circle at 68% 62%,rgba(52,199,89,.32),transparent 72%);
     animation:drift1 26s ease-in-out infinite alternate}
-  body::after{width:500px;height:500px;right:-170px;bottom:-190px;opacity:.45;
+  body::after{width:500px;height:500px;right:-170px;bottom:-190px;
     background:radial-gradient(circle at 70% 70%,rgba(175,82,222,.5),transparent 70%);
     animation:drift2 32s ease-in-out infinite alternate}
-  html.dark body::before{opacity:.38}
-  html.dark body::after{opacity:.4}
   @keyframes drift1{to{transform:translate(130px,170px) scale(1.18)}}
   @keyframes drift2{to{transform:translate(-150px,-130px) scale(1.12)}}
   html.dark body{background:
@@ -46,10 +40,12 @@
       radial-gradient(900px 650px at -12% 28%,rgba(10,132,255,.15),transparent 55%),
       radial-gradient(1000px 700px at 55% 118%,rgba(48,209,88,.10),transparent 60%),
       linear-gradient(160deg,var(--bg1),var(--bg2)) fixed}
-  .beam{position:fixed;z-index:-1;left:-45%;top:-35%;width:190vw;height:130vh;pointer-events:none;
-    background:linear-gradient(115deg,transparent 41%,rgba(255,255,255,.065) 50%,transparent 59%);
+  html.dark body::before{opacity:.38}
+  html.dark body::after{opacity:.4}
+  .beam{display:none}
+  html.dark .beam{display:block;position:fixed;z-index:-1;left:-45%;top:-35%;width:190vw;height:130vh;pointer-events:none;
+    background:linear-gradient(115deg,transparent 41%,rgba(120,180,255,.10) 50%,transparent 59%);
     animation:beam 24s ease-in-out infinite alternate}
-  html.dark .beam{background:linear-gradient(115deg,transparent 41%,rgba(120,180,255,.10) 50%,transparent 59%)}
   @keyframes beam{to{transform:translate(26vw,9vh)}}
   .brand{flex:0 0 auto;margin-right:10px;
     filter:drop-shadow(0 4px 10px rgba(10,132,255,.35))}
@@ -87,7 +83,7 @@
   #manualBtn{background:rgba(255,255,255,.30)}
   #helpBtn{background:rgba(255,255,255,.20)}
   #thm{background:rgba(255,255,255,.12)}
-  .card{background:var(--card);border:1px solid rgba(255,255,255,.55);border-radius:24px;padding:16px;
+  .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;
     margin-bottom:16px;box-shadow:0 10px 34px rgba(0,60,120,.10),inset 0 1px 0 rgba(255,255,255,.5);
     -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
   html.dark .card{border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)}
@@ -109,12 +105,12 @@
   .big:active{transform:scale(.97)}
   .big.stop{background:linear-gradient(135deg,#ff5f57,#ff3b30);box-shadow:0 8px 22px rgba(255,59,48,.32)}
   .timer{font-family:"DSEG7 Classic","SF Mono","Roboto Mono",Menlo,Consolas,"Courier New",monospace;
-    font-weight:700;font-size:40px;text-align:center;margin:12px 0 4px;padding:16px 12px;
+    font-weight:700;font-size:46px;text-align:center;margin:12px 0 4px;padding:18px 12px;
     border-radius:18px;background:linear-gradient(160deg,#0b1220,#141b2c);
     color:#39ff7a;text-shadow:0 0 14px rgba(57,255,122,.55),0 0 34px rgba(57,255,122,.25);
     border:1px solid rgba(120,255,170,.30);
     box-shadow:inset 0 2px 14px rgba(0,0,0,.65),0 8px 22px rgba(0,60,120,.18);
-    font-variant-numeric:tabular-nums;letter-spacing:1px}
+    font-variant-numeric:tabular-nums;letter-spacing:2.5px}
   .timer::after{content:" с";font-family:-apple-system,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;
     font-weight:700;font-size:16px;letter-spacing:normal;color:#39ff7a;opacity:.75;margin-left:7px;
     text-shadow:0 0 10px rgba(57,255,122,.4)}
@@ -130,28 +126,16 @@
   .ver{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:20px;
     background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.40);
     font-size:10.5px;font-weight:700;letter-spacing:.4px;vertical-align:1px}
-  /* приборная панель */
-  .card.panel{background:linear-gradient(170deg,#0c1524,#141d31 55%,#0e1a2b);
-    border:1px solid rgba(120,180,255,.22);
-    box-shadow:0 14px 34px rgba(4,20,50,.35),inset 0 1px 0 rgba(255,255,255,.10)}
-  html.dark .card.panel{background:linear-gradient(170deg,#0a1120,#111a2c 55%,#0b1526);
-    border:1px solid rgba(120,180,255,.16)}
-  .panel .lbl{color:rgba(190,214,245,.75)}
-  .panel input[type=text],.panel input[type=number]{color:#fff!important;background:rgba(255,255,255,.07)!important;border-color:rgba(120,180,255,.28)!important}
-  .panel input::placeholder{color:rgba(190,214,245,.42)}
-  .panel input:focus{border-color:var(--acc1)!important;outline:none}
-  .panel .zfield{background:rgba(255,255,255,.06)}
-  .panel .fl{color:rgba(190,214,245,.55)}
-  .panel .seg input{color:#fff}
-  .panel .seg .sp{color:rgba(190,214,245,.5)}
-  .panel .gnwrap{background:rgba(255,255,255,.07);border-color:rgba(120,180,255,.25)}
-  .panel .zbtn{background:rgba(255,255,255,.12);border:1px solid rgba(120,180,255,.30);box-shadow:none}
-  .panel .hint{color:rgba(190,214,245,.60)}
-  .panel .opbtn{box-shadow:0 2px 8px rgba(0,0,0,.40)}
+  /* панель операции — светлая */
+  .card.panel{background:linear-gradient(165deg,rgba(0,122,255,.055),rgba(175,82,222,.03) 55%),var(--card);
+    border:1.5px solid rgba(0,122,255,.30);
+    box-shadow:0 10px 34px rgba(0,60,120,.10),inset 0 1px 0 rgba(255,255,255,.5)}
+  html.dark .card.panel{background:linear-gradient(165deg,rgba(191,90,242,.14),rgba(10,132,255,.05) 55%),var(--card);
+    border:1.5px solid rgba(191,90,242,.35)}
   .panel .timer{background:linear-gradient(160deg,#04080f,#0a1220);border-color:rgba(120,255,170,.22);
     margin:14px 0 6px}
   .tmlbl{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:1.4px;
-    color:rgba(190,214,245,.55);margin:14px 0 0}
+    color:var(--mut);margin:14px 0 0}
   .stat{width:9px;height:9px;border-radius:50%;background:#47536b;flex:0 0 auto}
   .stat.on{background:#39ff7a;box-shadow:0 0 10px rgba(57,255,122,.80);animation:pk 1.2s ease-in-out infinite}
   .zbtn:active{transform:scale(.95)}
@@ -162,6 +146,16 @@
   .chipIc.blue{background:linear-gradient(135deg,#0A84FF,#5856D6)}
   .chipIc.green{background:linear-gradient(135deg,#34C759,#30B350)}
   .chipIc.purple{background:linear-gradient(135deg,#AF52DE,#8E5CF0)}
+  .chipIc.gray{background:linear-gradient(135deg,#8E8E93,#636366)}
+  .codesel{width:100%;padding:10px 12px;font-size:15px;border:1.5px solid var(--line);border-radius:12px;
+    background:var(--soft);color:var(--ink);font-weight:600;font-family:inherit;margin-top:2px}
+  .codesel:focus{outline:none;border-color:var(--acc1)}
+  .codesrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+  .codesrow .codepill{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;
+    padding:13px 18px;border-radius:16px;font-variant-numeric:tabular-nums;
+    background:linear-gradient(120deg,rgba(0,122,255,.16),rgba(175,82,222,.10));border:1.5px solid rgba(0,122,255,.40)}
+  .codesrow .codepill b{font-size:21px;font-family:inherit;color:var(--acc1);letter-spacing:1px}
+  html.dark .codesrow .codepill{background:linear-gradient(120deg,rgba(10,132,255,.22),rgba(191,90,242,.14));border-color:rgba(10,132,255,.45)}
   /* убираем штатные стрелки браузера — оставляем только наши */
   input::-webkit-calendar-picker-indicator{display:none!important;-webkit-appearance:none;appearance:none}
   #gn::-webkit-inner-spin-button,#gn::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
@@ -185,13 +179,14 @@
     box-shadow:0 5px 14px rgba(0,122,255,.35)}
   .zoom .wrap{max-width:100%;padding:14px 10px 46px}
   .zoom .dayhide,.zoom .grad{display:none}
-  .zoom .timer{font-size:58px;padding:20px 12px}
+  .zoom .timer{font-size:64px;padding:22px 12px}
   .zoom .big{padding:36px 0;font-size:26px}
-  .zoom .zcard{padding:14px}
-  .zoom .zfield input[type=text]{font-size:20px}
-  .zoom .znum{width:34px;height:34px;font-size:16px}
-  .zoom .zfoot .zval{font-size:16px}
-  .zcard{border:1.5px solid var(--line);border-radius:18px;padding:12px 13px;margin-bottom:11px;background:var(--card);
+  .zoom .zcard{padding:12px}
+  .zoom .zfield input[type=text]{font-size:22px}
+  .zoom .seg input{height:42px}
+  .zoom .znum{width:30px;height:30px;font-size:14px}
+  .zoom .zfoot .zval{font-size:14px;padding:8px 12px}
+  .zcard{border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:9px;background:var(--card);
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
   .zcard.excl{opacity:.55}
   .zcard.excl .zval{color:#a7b2bd;text-decoration:line-through}
@@ -213,35 +208,34 @@
   html.dark .drow{background:linear-gradient(90deg,rgba(48,209,88,.14),rgba(48,209,88,.03) 70%),var(--card)}
   .drow .dn{font-weight:700;font-size:13.5px}
   .drow .dm{color:var(--mut);font-size:12.5px;margin-top:2px;font-variant-numeric:tabular-nums}
-  .zhead{display:flex;align-items:center;gap:9px;margin-bottom:9px}
-  .znum{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--acc1),var(--acc2));
-    color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-  .ztitle{font-weight:700;font-size:14.5px;flex:1}
-  .zbody{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-  .zfield{border:1.5px solid var(--line);border-radius:14px;padding:8px 11px 9px;background:var(--soft)}
-  .zfield input{font-family:"SF Mono","Roboto Mono",Menlo,Consolas,"Courier New",monospace;
-    font-weight:800;letter-spacing:1px}
-  .zfield .fl{font-size:10.5px;color:var(--mut);margin-bottom:2px;letter-spacing:.4px;text-transform:uppercase;font-weight:700}
+  .zhead{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .znum{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,var(--acc1),var(--acc2));
+    color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .ztitle{font-weight:700;font-size:13.5px;flex:1}
+  .zbody{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .zfield{border:1.5px solid var(--line);border-radius:14px;padding:8px 10px 9px;background:var(--soft)}
+  .zfield input{font-family:inherit;font-weight:800;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+  .zfield .fl{font-size:10px;color:var(--mut);margin-bottom:4px;letter-spacing:.5px;text-transform:uppercase;font-weight:700}
   .zfield.fs{background:linear-gradient(90deg,rgba(59,110,246,.12),rgba(59,110,246,.02))}
   .zfield.fe{background:linear-gradient(90deg,rgba(42,169,106,.02),rgba(42,169,106,.14))}
   html.dark .zfield.fs{background:linear-gradient(90deg,rgba(77,139,255,.20),rgba(77,139,255,.04))}
   html.dark .zfield.fe{background:linear-gradient(90deg,rgba(53,192,126,.04),rgba(53,192,126,.20))}
   .zfield input[type=text]{width:100%;border:0;background:transparent;color:var(--ink);
-    font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;padding:2px 0 0}
+    font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;padding:0}
   .zfield input[type=text]:focus{outline:none}
   .seg{display:flex;gap:3px;align-items:center;margin-top:2px}
-  .seg input{flex:1 1 0;width:0;min-width:0;border:0;background:transparent;color:var(--ink);
-    text-align:center;padding:2px 0 0}
-  .seg input:focus{outline:none}
-  .seg .sp{color:var(--mut);font-weight:700;flex:0 0 auto}
+  .seg input{flex:1 1 0;width:0;min-width:0;border:0;background:var(--cell);color:var(--ink);
+    text-align:center;padding:0;height:38px;border-radius:9px}
+  .seg input:focus{outline:none;box-shadow:0 0 0 2px rgba(0,122,255,.40)}
+  .seg .sp{color:var(--mut);font-weight:700;flex:0 0 auto;font-size:14px}
   .zfoot{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap;align-items:center}
   .zval{font-family:"SF Mono","Roboto Mono",Menlo,Consolas,"Courier New",monospace;
     font-weight:800;letter-spacing:.5px;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:5px 12px;
     font-size:13px;font-variant-numeric:tabular-nums;font-weight:600}
   .zval b{color:var(--acc1)}
-  .zfoot .zval{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;
-    font-size:14.5px;padding:8px 12px;border-radius:14px}
-  .zfoot .zval b{font-size:17px}
+  .zfoot .zval{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:5px;
+    font-size:13.5px;padding:7px 10px;border-radius:12px;font-variant-numeric:tabular-nums}
+  .zfoot .zval b{font-size:16px}
   .zfoot .zval:nth-child(1){background:linear-gradient(120deg,rgba(0,122,255,.16),rgba(0,122,255,.05));border-color:rgba(0,122,255,.35)}
   .zfoot .zval:nth-child(2){background:linear-gradient(120deg,rgba(52,199,89,.18),rgba(52,199,89,.05));border-color:rgba(52,199,89,.4)}
   .zfoot .zval:nth-child(2) b{color:var(--ok2)}
@@ -318,7 +312,7 @@
     </div>
     <div class="htxt">
       <h1>Расчет времени<span class="dot">.</span></h1>
-      <div class="sub">Хронометраж расчета времени ДСЕ: запуск, стоп, гнездность, итого — новый замер с конца предыдущего<span class="ver">v22.8</span></div>
+      <div class="sub">Хронометраж расчета времени ДСЕ: запуск, стоп, гнездность, итого — новый замер с конца предыдущего<span class="ver">v23.8</span></div>
     </div>
     </div>
     <div class="hbtns">
@@ -373,7 +367,21 @@
     <div id="journal"></div>
   </div>
 
-  <div class="foot">Расчет времени · версия v22.8. Данные хранятся в памяти этого браузера. Очистка данных браузера удалит журнал — выгружайте серии через «Экспорт».</div>
+  <div class="card" id="codesCard">
+    <div class="lbl sec"><span class="chipIc gray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span> Кодировка</div>
+    <div class="lbl"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span> Код операции</div>
+    <select id="opCodeSel" class="codesel"><option value="">— выберите операцию —</option></select>
+    <div class="codesrow">
+      <span class="zval codepill">Код: <b id="opCodeVal">—</b></span>
+    </div>
+    <div class="lbl"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> Код профессии</div>
+    <select id="profCodeSel" class="codesel"><option value="">— выберите профессию —</option></select>
+    <div class="codesrow">
+      <span class="zval codepill">Код: <b id="prCodeVal">—</b></span>
+    </div>
+  </div>
+
+  <div class="foot">Расчет времени · версия v23.8</div>
 </div>
 <div class="overlay" id="mOv">
   <div class="modal">
@@ -418,6 +426,10 @@
         <li>Впишите <b>«Наименование детали»</b> и <b>«Операцию»</b> — стрелка ▾ открывает список из 10 операций.</li>
         <li><b>«Гнездность»</b> — сколько деталей выходит за один цикл пресс-формы: кнопки −/+ или быстрые 1–9. «На шт» = Итого ÷ гнездность.</li>
       </ul>
+      <h3>Кодировка</h3>
+      <ul>
+        <li>В блоке <b>«Кодировка»</b> в конце страницы выберите <b>«Код операции»</b> (22 позиции: от Перемещения до Контроля линейных размеров) и <b>«Код профессии»</b> (5 позиций) — код появится крупно под названием и запомнится до следующего выбора.</li>
+      </ul>
       <h3>Замер</h3>
       <ul>
         <li><span class="hl">СТАРТ</span> — пошёл отсчёт (табло зелёное), <span class="hl">СТОП</span> — замер записан.</li>
@@ -440,7 +452,7 @@
         <li><b>Сигнал через N с</b> — в конце замера сработают звук (880 Гц) и вибрация. 0 — без сигнала.</li>
         <li>Замер переживает сворачивание: перейдите в другое приложение и вернитесь — отсчёт продолжится.</li>
       </ul>
-      <p>Данные хранятся в памяти браузера: не очищайте данные браузера — журнал сотрётся. Выгружайте серии через «Экспорт».</p>
+      <p>Не забывайте выгружать серии через «Экспорт».</p>
     </div>
   </div>
 </div>
@@ -703,7 +715,7 @@ function csvSeries(entry){
     rows.push([i+1,entry.d||"",entry.o||"",typeof c.s==="number"?fmtRel(c.s):(c.s||""),typeof c.e==="number"?fmtRel(c.e):(c.e||""),h,m,ss,entry.g,ds,ps])});
   return rows.map(function(r){return r.join(";")}).join("\r\n");
 }
-function dl(name,text){var a=document.createElement("a");a.href="data:text/csv;charset=utf-8,"+encodeURIComponent("\ufeff"+text);a.download=name;document.body.appendChild(a);a.click();a.remove();toast("Файл выгружен")}
+function dl(name,text){if(window.AndroidBridge&&window.AndroidBridge.saveFile){window.AndroidBridge.saveFile(name,"text/csv","\ufeff"+text);toast("Сохранено в «Загрузки»");return}var a=document.createElement("a");a.href="data:text/csv;charset=utf-8,"+encodeURIComponent("\ufeff"+text);a.download=name;document.body.appendChild(a);a.click();a.remove();toast("Файл выгружен")}
 document.getElementById("expAll").addEventListener("click",function(){
   var j=journal();if(!j.length){toast("Журнал пуст");return}
   var out=[];j.forEach(function(e){out.push("Серия;"+dstr(e.t)+";гнездность;"+e.g);csvSeries(e).split("\r\n").forEach(function(l){out.push(l)});out.push("")});
@@ -791,6 +803,31 @@ document.addEventListener("keydown",function(ev){if(ev.key!=="Escape")return;
   if(hOv.classList.contains("show"))closeHelp();
   else if(mOv.classList.contains("show"))closeModal()});
 document.getElementById("manualBtn").addEventListener("click",openModal);
+
+/* кодировка: операции и профессии — код и название раздельно */
+var OPS=[["0400","Перемещение"],["0401","Транспортирование"],["6021","Прессование"],["0108","Слесарная"],["0107","Обдувка"],["0387","Контроль"],["0424","Укладывание"],["0120","Галтовка"],["6015","Жгутирование"],["6014","Увлажнение"],["4210","Сверлильная"],["4130","Шлифовальная"],["4107","Гайконарезная"],["4105","Резьбонарезная"],["2103","Обрезка Обсечка"],["0102","Нарезка"],["8862","Сборочно подготовительная"],["0101","Разметка"],["4260","Фрезерная"],["0148","Изолирование"],["0170","Сушка"],["0220","Контроль линейных размеров"]];
+var PROFS=[["105123","Транспортировщик"],["103914","Прессовщик изделий из пластмасс"],["102984","Обработчик изделий из пластмасс (для Галтовки)"],["102981","Обработчик постоянно занятый механической обработкой изделий из стекловолокна и стеклопластика"],["101673","Контролер деталей и приборов"]];
+var codes=load("rv_codes_v1",{opC:"",opN:"",prC:"",prN:""});
+function fillCodes(){
+  var os=document.getElementById("opCodeSel"),ps=document.getElementById("profCodeSel");
+  OPS.forEach(function(o){var el=document.createElement("option");el.value=o[0];el.textContent=o[1];os.appendChild(el)});
+  PROFS.forEach(function(p){var el=document.createElement("option");el.value=p[0];el.textContent=p[1];ps.appendChild(el)});
+  if(codes.opC){os.value=codes.opC;document.getElementById("opCodeVal").textContent=codes.opC}
+  if(codes.prC){ps.value=codes.prC;document.getElementById("prCodeVal").textContent=codes.prC}
+}
+fillCodes();
+document.getElementById("opCodeSel").addEventListener("change",function(){
+  var v=this.value,c=OPS.find(function(o){return o[0]===v});
+  codes.opC=c?c[0]:"";codes.opN=c?c[1]:"";
+  document.getElementById("opCodeVal").textContent=codes.opC||"—";
+  try{localStorage.setItem("rv_codes_v1",JSON.stringify(codes))}catch(e){}
+});
+document.getElementById("profCodeSel").addEventListener("change",function(){
+  var v=this.value,c=PROFS.find(function(p){return p[0]===v});
+  codes.prC=c?c[0]:"";codes.prN=c?c[1]:"";
+  document.getElementById("prCodeVal").textContent=codes.prC||"—";
+  try{localStorage.setItem("rv_codes_v1",JSON.stringify(codes))}catch(e){}
+});
 
 /* окно справки */
 var hOv=document.getElementById("hOv");
